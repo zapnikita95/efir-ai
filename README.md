@@ -1,161 +1,69 @@
-# Efir AI — evidence-grounded multilingual speech
+# Efir AI
 
-**An AI radio companion and a speech-engineering case study by Nikita Zaporozhets.**
+A radio host that uses artificial intelligence (AI) to tell you a story about the song currently playing.
 
-Efir turns the track currently playing into a short spoken interlude: identify the recording, retrieve evidence about it, choose a narrator, produce and validate a script, prepare multilingual pronunciation, and synthesize speech. I designed and iterated the retrieval, prompting, quality gates and speech preparation workflow.
+When the track changes, the app identifies the artist and title, finds an interesting fact about the recording, writes a short story in the selected presenter’s voice and reads it aloud. I worked on source selection, narrator prompts, text validation and multilingual pronunciation.
 
-**[Open the interactive case study and play the audio](https://zapnikita95.github.io/efir-ai/)** · [English audio gallery](https://zapnikita95.github.io/efir-ai/#listen)
+**[Listen to the recordings and see the entire process](https://zapnikita95.github.io/efir-ai/)**
 
-![English voice gallery with real audio players](images/english-voice-gallery.png)
+## English voices
 
-## Listen to six English voices
+The six recordings use ElevenLabs (a speech synthesis service) and tell different stories about Michael Jackson’s *Thriller*. Choose a presenter to hear how the delivery changes.
 
-The six clips below are real archived ElevenLabs outputs from the project’s English website demo. Each clip was independently checked against its saved transcript with offline ASR. They use the same track, *Thriller*, so the listener can compare narrative roles and delivery directly. The original audio bytes are retained.
-
-| Persona | Voice preset | Duration | Play |
+| Presenter | Voice | Duration | Audio |
 | --- | --- | ---: | --- |
-| Radio host | charlie | 23.3 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-radio_host-archive) · [MP3](audio/archive-en-radio_host.mp3) |
-| Genre expert | josh | 12.4 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-archive) · [MP3](audio/archive-en-expert.mp3) |
-| Backstage insider | emily | 19.0 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-backstage-archive) · [MP3](audio/archive-en-backstage.mp3) |
-| Voice of the era | bella | 14.2 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-contemporary-archive) · [MP3](audio/archive-en-contemporary.mp3) |
-| Superfan | matilda | 12.1 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-fan-archive) · [MP3](audio/archive-en-fan.mp3) |
-| Night DJ | antoni | 10.8 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-night_dj-archive) · [MP3](audio/archive-en-night_dj.mp3) |
+| Radio host | Charlie | 23.3 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-radio_host-archive) · [MP3](audio/archive-en-radio_host.mp3) |
+| Music expert | Josh | 12.4 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-archive) · [MP3](audio/archive-en-expert.mp3) |
+| Backstage insider | Emily | 19.0 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-backstage-archive) · [MP3](audio/archive-en-backstage.mp3) |
+| Voice of the era | Bella | 14.2 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-contemporary-archive) · [MP3](audio/archive-en-contemporary.mp3) |
+| Superfan | Matilda | 12.1 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-fan-archive) · [MP3](audio/archive-en-fan.mp3) |
+| Late-night host | Antoni | 10.8 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#en-night_dj-archive) · [MP3](audio/archive-en-night_dj.mp3) |
 
-<details><summary>Read the exact English audio transcripts</summary>
+### Russian voices
 
-**Radio host — charlie**
-
-> Listen… Thriller is the only music video in the US National Film Registry — preserved as cultural heritage alongside feature films. Michael Jackson made it when videos were still rewriting the rules — not just a track, a fourteen-minute movie. MTV mostly played rock… but Thriller? They aired it in full. Volume up — this is the one that hijacked the airwaves!
-
-**Genre expert — josh**
-
-> Unique fact: Thriller is the only music video in the US National Film Registry — preserved as cultural heritage alongside feature films. A pop-horror benchmark of the eighties.
-
-**Backstage insider — emily**
-
-> Just between us. Michael Jackson poured half a million dollars of his own money into the Thriller shoot — producers rolled their eyes, then album sales jumped sevenfold after the premiere. Vincent Price laid down the narration in a single day — without that voice the video would be a different beast. People rarely say this out loud.
-
-**Voice of the era — bella**
-
-> I remember those years. Michael Jackson put half a million into the Thriller video — after the premiere album sales jumped sevenfold. We watched the fourteen-minute clip on MTV in full, then bought VHS tapes to replay it at home.
-
-**Superfan — matilda**
-
-> I love this moment! Thriller is the only music video in the US National Film Registry — preserved as cultural heritage alongside feature films. I know every second of this video by heart!
-
-**Night DJ — antoni**
-
-> Good night… Quick fact: Thriller is the only music video in the US National Film Registry — preserved as cultural heritage alongside feature films. Stay on our frequency till morning.
-
-</details>
-
-### Russian comparison
-
-| Track | Persona | Duration | Play |
+| Recording | Presenter | Duration | Audio |
 | --- | --- | ---: | --- |
-| The Police / Sting — Every Breath You Take | Genre expert | 19.9 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#ru-archive) · [WAV](audio/archive-ru-expert.wav) |
-| Michael Jackson — Thriller | Night DJ | 39.4 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#ru-nightdj-archive) · [WAV](audio/archive-ru-nightdj.wav) |
+| The Police / Sting — Every Breath You Take | Music expert | 19.9 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#ru-archive) |
+| Michael Jackson — Thriller | Late-night host | 39.4 s | [▶ Listen](https://zapnikita95.github.io/efir-ai/#ru-nightdj-archive) |
 
-Historical narration is shown as original output, including claims and phrasing that would require a fresh editorial review before reuse. The [Library of Congress](https://www.loc.gov/item/prn-09-250/2009-selections-to-the-national-film-registry-announced/2009-12-30/) confirms the 2009 *Thriller* registry selection.
+![English presenter audio players](images/english-voice-gallery.png)
 
-## The production pipeline
+## How the app produces a story
 
-```mermaid
-flowchart LR
-    A[Track metadata] --> B[Fact retrieval]
-    B --> C[Evidence selection]
-    C --> D[Persona + language prompt]
-    D --> E[Script generation]
-    E --> F{Quality gate}
-    F -->|Revise| E
-    F -->|Accept| G[Pronunciation & language segments]
-    G --> H[ElevenLabs TTS]
-    H --> I[Audio playback]
-```
+1. **Identify the song.** The music player supplies the artist, title and narration language.
+2. **Find a fact.** Resolve the recording with MusicBrainz (an open catalogue of music recordings) and search music publications, interviews and catalogues. If the artist is unfamiliar and there are few results, expand the search.
+3. **Write the script.** Give the language model the selected fact, presenter role, language and time limit.
+4. **Check the script.** The program checks its relationship to the source, language, length and opening. An example that fails the checks is revised before delivery.
+5. **Prepare and synthesize speech.** Normalize names, add Russian stress marks and handle language changes. ElevenLabs turns the prepared text into audio.
 
-- The backend can use a curated fact bank, MusicBrainz, Wikipedia and web discovery; sparse tracks can trigger Discogs, artist-focused discovery and deeper searches.
-- A relevant, traceable fact is selected before writing. The persona controls tone, pacing and structure.
-- The editorial gate checks hook, language, factual grounding, length, repeated and unsupported claims.
-- Speech preparation keeps display text separate from the actual provider transcript; it normalizes names, stress and language boundaries.
-- Russian and English have separate prompt flows. Voice choice and tuning use the narrator role and gender.
+## Two songs, three script examples
 
-![Worked case showing source evidence and editorial checks](images/worked-case.png)
+### Queen — Bohemian Rhapsody
 
-## Worked examples with actual validation traces
+Queen is in the internal catalogue of known artists. For these artists, the program requires a story about the song itself. I used an [interview with producer Roy Thomas Baker](https://www.soundonsound.com/people/roy-thomas-baker-gary-langan-making-queens-bohemian-rhapsody) and the [QueenOnline studio account](https://www.queenonline.com/features/queen-in-the-welsh-marches-fan-feature-by-nathan-hodges). Both describe how the team left only thirty seconds of tape for the opera section and then extended it as new vocal phrases were added.
 
-Three source-backed scripts were replayed through the existing source modules. The deliberately defective input starts with a title/artist header; the actual validator rejects it. The revised versions pass the final delivery gate.
-
-### Queen — Bohemian Rhapsody (EN)
-
-**Persona:** Radio host · **Voice:** charlie · **Target:** 30 seconds · **Final:** 63 words
-
-**Evidence routing:** catalogue membership `true`; empty fact bundle `major`; grounded bundle `major`.
-
-Sources: [Source 1](https://www.soundonsound.com/people/roy-thomas-baker-gary-langan-making-queens-bohemian-rhapsody), [Source 2](https://www.queenonline.com/features/queen-in-the-welsh-marches-fan-feature-by-nathan-hodges).
-
-**Actual rejection:**
-
-```text
-hook is Title—Artist header — open with a curiosity hook, put the name in the body
-```
-
-**Accepted script:**
+The radio-host persona leads with that unexpected detail. In a control draft I added a title-and-artist header; the actual validator rejected it. The revised version begins directly with the recording story.
 
 > Imagine leaving just thirty seconds of tape for the opera section. Producer Roy Thomas Baker recalled that when Queen recorded Bohemian Rhapsody, Freddie Mercury kept adding vocal parts. Baker had to splice more tape into the reel. To save track space, the group recorded the backing vocals before the lead and bounced harmonies together. That small gap became a much more ambitious section.
 
-Speech prep resolved `eleven_multilingual_v2`, 1 segment(s), speed 1, stability 0.45. [See full evidence, prompt excerpt and speech segments](https://zapnikita95.github.io/efir-ai/#queen-en).
+[See the English script, prompt and pronunciation](https://zapnikita95.github.io/efir-ai/#queen-en)
 
-### Queen — Bohemian Rhapsody (RU)
+For the Russian version, the speech layer separates Queen and Bohemian Rhapsody into English pronunciation fragments and adds stress marks to the Russian portions.
 
-**Persona:** Radio host · **Voice:** charlie · **Target:** 30 seconds · **Final:** 64 words
+[See the Russian script and its five speech segments](https://zapnikita95.github.io/efir-ai/#queen-ru)
 
-**Evidence routing:** catalogue membership `true`; empty fact bundle `major`; grounded bundle `major`.
+### Girlpool — What Chaos Is Imaginary
 
-Sources: [Source 1](https://www.soundonsound.com/people/roy-thomas-baker-gary-langan-making-queens-bohemian-rhapsody), [Source 2](https://www.queenonline.com/features/queen-in-the-welsh-marches-fan-feature-by-nathan-hodges).
+Girlpool is absent from the known-artist catalogue, so the program expands its search when no facts are available. For this example I used the [label announcement](https://www.anti.com/press/girlpool-share-title-track-from-upcoming-album-what-chaos-is-imaginary/), [KEXP’s song feature](https://www.kexp.org/podcasts/song-of-the-day/2019/3/5/girlpool-what-chaos-imaginary/) (KEXP is a music radio station) and the [official album credits](https://girlpoool.bandcamp.com/album/what-chaos-is-imaginary?t=10). The sources describe the synth opening, the later arrival of strings and the people who arranged and played them.
 
-**Actual rejection:**
-
-```text
-hook is Title—Artist header — open with a curiosity hook, put the name in the body
-```
-
-**Accepted script:**
-
-> Представьте: для оперной части оставили всего тридцать секунд плёнки. Продюсер Рой Томас Бейкер вспоминал, что во время записи Bohemian Rhapsody этот запас постоянно приходилось увеличивать. Фредди Меркьюри добавлял вокальные партии, а инженеры склеивали новые отрезки плёнки. Чтобы освободить дорожки, они сделали бэк-вокал раньше основного голоса и объединяли гармонии. Так Queen собирали оперную часть по слоям, пока она не выросла далеко за пределы первоначального плана.
-
-Speech prep resolved `eleven_multilingual_v2`, 5 segment(s), speed 1, stability 0.45. [See full evidence, prompt excerpt and speech segments](https://zapnikita95.github.io/efir-ai/#queen-ru).
-
-### Girlpool — What Chaos Is Imaginary (EN)
-
-**Persona:** Genre expert · **Voice:** matilda · **Target:** 30 seconds · **Final:** 60 words
-
-**Evidence routing:** catalogue membership `false`; empty fact bundle `indie`; grounded bundle `major`.
-
-Sources: [Source 1](https://www.anti.com/press/girlpool-share-title-track-from-upcoming-album-what-chaos-is-imaginary/), [Source 2](https://www.kexp.org/podcasts/song-of-the-day/2019/3/5/girlpool-what-chaos-imaginary/), [Source 3](https://girlpoool.bandcamp.com/album/what-chaos-is-imaginary?t=10).
-
-**Actual rejection:**
-
-```text
-hook is Title—Artist header — open with a curiosity hook, put the name in the body
-```
-
-**Accepted script:**
+The music-expert persona uses that information to explain a musical choice the listener can hear.
 
 > The opening is almost bare, but listen for how much the arrangement grows. Girlpool's What Chaos Is Imaginary begins with a simple synth progression, and the strings arrive later. The album credits name Sammy Weissberg as the string arranger and list two violinists, a viola player and a cellist. Harmony Tividad sings the lead vocal throughout that change in scale.
 
-Speech prep resolved `eleven_multilingual_v2`, 1 segment(s), speed 1, stability 0.62. [See full evidence, prompt excerpt and speech segments](https://zapnikita95.github.io/efir-ai/#girlpool-en).
+The displayed name remains Girlpool. For the Matilda voice, the pronunciation layer prepares Girl Pool.
 
-## Engineering highlights
+[See the complete Girlpool example](https://zapnikita95.github.io/efir-ai/#girlpool-en)
 
-- Low-evidence routing: Girlpool is absent from the known-artist catalogue; its empty fact bundle is classified as `indie`, then becomes `major` once an anchored track fact exists. This is an evidence-coverage signal.
-- The Russian Queen replay separates artist and title into English speech segments, preserves the Russian wording and adds stress marks where needed.
-- The English Girlpool replay keeps the original display spelling while the TTS pronunciation layer produces `Girl Pool`.
-- Actual first outgoing provider requests were captured with network disabled, and altered text, model and settings were rejected in the replay. The Russian invalid-calendar control was blocked before provider contact.
+## Try the interactive case
 
-## Delivery and reproducibility
-
-The new Queen and Girlpool scripts and speech plans are validated. Fresh synthesis was held at subscription preflight (HTTP 302), before a billable request. The eight playable recordings are verified historical ElevenLabs files; the linked interactive page labels the evidence scope explicitly.
-
-[Explore the full case study, including source evidence, exact prompt excerpts, before/after drafts, and audio players](https://zapnikita95.github.io/efir-ai/).
-
-This repository contains the public case study and demo audio. The application source and operational credentials remain in the private project.
+[Open the case study](https://zapnikita95.github.io/efir-ai/) to view the facts, sample prompts, before/after scripts and speech fragments in English or Russian. The eight recordings above were generated during project development. The three new scripts have passed the text and pronunciation checks and are awaiting synthesis.
